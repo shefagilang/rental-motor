@@ -1,0 +1,63 @@
+{
+  "info": {
+    "name": "API Rental Motor",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" },
+    { "key": "motor_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "1. Tambah motor",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    pm.collectionVariables.set('motor_id', pm.response.json().id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"plat\": \"AB 1234 XY\",\n  \"merek\": \"Honda Vario 160\",\n  \"harga_sewa\": 75000,\n  \"status\": \"tersedia\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{base_url}}/motors"
+      }
+    },
+    {
+      "name": "2. Lihat semua motor",
+      "request": { "method": "GET", "header": [], "url": "{{base_url}}/motors" }
+    },
+    {
+      "name": "3. Lihat satu motor",
+      "request": { "method": "GET", "header": [], "url": "{{base_url}}/motors/{{motor_id}}" }
+    },
+    {
+      "name": "4. Ubah motor",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"plat\": \"AB 1234 XY\",\n  \"merek\": \"Honda Vario 160\",\n  \"harga_sewa\": 80000,\n  \"status\": \"tersedia\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{base_url}}/motors/{{motor_id}}"
+      }
+    },
+    {
+      "name": "5. Hapus motor",
+      "request": { "method": "DELETE", "header": [], "url": "{{base_url}}/motors/{{motor_id}}" }
+    }
+  ]
+}
